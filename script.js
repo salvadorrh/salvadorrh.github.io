@@ -1,65 +1,10 @@
-// Typed headline + nav behavior + publications rendering
+// Publications list, current-section highlight in the sidebar, footer year.
 
 document.addEventListener("DOMContentLoaded", () => {
-  // Typed.js
-  if (window.Typed) {
-    new Typed(".auto-type", {
-      strings: [
-        "a Master's student",
-        "an ML Researcher",
-        "a computer scientist",
-        "a mathematician",
-      ],
-      typeSpeed: 90,
-      backSpeed: 90,
-      backDelay: 900,
-      loop: true,
-    });
-  }
-
-  // Year in footer
   document.getElementById("year").textContent = new Date().getFullYear();
-
-  // Initial nav setup + on resize
-  setupNavigation();
-  window.addEventListener("resize", setupNavigation);
-  // On phones, close the menu after picking a section
-  document.querySelectorAll("#sideNav a").forEach(link => {
-    link.addEventListener("click", () => {
-      if (window.innerWidth <= 860) document.getElementById("sideNav").classList.remove("active");
-    });
-  });
-
-  // Publications render
   renderPublications(PUBLICATIONS);
-  populateYears(PUBLICATIONS);
+  highlightCurrentSection();
 });
-
-/* ======== NAV ======== */
-function setupNavigation() {
-  const sideNav = document.getElementById("sideNav");
-  if (window.innerWidth <= 860) {
-    sideNav.classList.add("closed");
-  } else {
-    sideNav.classList.remove("active");
-    sideNav.classList.remove("closed");
-  }
-  syncNavState();
-}
-function toggleNav() {
-  const sideNav = document.getElementById("sideNav");
-  if (window.innerWidth <= 860) {
-    sideNav.classList.toggle("active");
-  } else {
-    sideNav.classList.toggle("closed");
-  }
-  syncNavState();
-}
-// Lets the content column move over when the desktop nav is hidden
-function syncNavState() {
-  const closed = document.getElementById("sideNav").classList.contains("closed");
-  document.body.classList.toggle("nav-closed", closed && window.innerWidth > 860);
-}
 
 /* ======== PUBLICATIONS DATA ======== */
 const PUBLICATIONS = [
@@ -122,72 +67,47 @@ const PUBLICATIONS = [
 ];
 
 /* ======== PUBLICATIONS RENDERING ======== */
+// Rendered as a numbered citation list, newest first.
 function renderPublications(items) {
-  const grid = document.getElementById("pub-grid");
-  grid.innerHTML = "";
+  const list = document.getElementById("pub-list");
+  list.innerHTML = items
+    .slice()
+    .sort((a, b) => b.year - a.year || a.title.localeCompare(b.title))
+    .map(pub => {
+      const links = (pub.links || [])
+        .map(l => `<a href="${encodeURI(l.href)}" target="_blank" rel="noopener">${sanitize(l.label)}</a>`)
+        .join(" ");
+      return `
+        <li>
+          <span class="pub-title">${sanitize(pub.title)}.</span>
+          <span class="pub-authors">${pub.authors}.</span>
+          <span class="pub-venue">${sanitize(pub.venue)}${pub.venue.includes(String(pub.year)) ? "" : ", " + pub.year}.</span>
+          ${pub.note ? `<span class="pub-note">${sanitize(pub.note)}</span>` : ""}
+          <span class="pub-links">${links}</span>
+        </li>`;
+    })
+    .join("");
+}
 
-  if (!items.length) {
-    grid.innerHTML = `<p class="muted">No results.</p>`;
-    return;
-  }
+/* ======== SIDEBAR: MARK THE SECTION IN VIEW ======== */
+function highlightCurrentSection() {
+  const links = [...document.querySelectorAll(".toc a")];
+  const sections = links.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  if (!("IntersectionObserver" in window) || !sections.length) return;
 
-  items
-    .sort((a,b) => b.year - a.year || a.title.localeCompare(b.title))
-    .forEach(pub => {
-      const card = document.createElement("article");
-      card.className = "card";
-      card.innerHTML = `
-        <h3>${sanitize(pub.title)}</h3>
-        <div class="meta">
-          <span class="badge">${sanitize(pub.venue || "—")}</span>
-          <span class="badge">${sanitize(String(pub.year))}</span>
-        </div>
-        <p class="authors">${pub.authors}</p>
-        ${pub.note ? `<p class="muted">${sanitize(pub.note)}</p>` : ""}
-        <div class="link-row">
-          ${(pub.links || [])
-            .map(l => `<a class="link" href="${l.href}" target="_blank" rel="noopener">${sanitize(l.label)} →</a>`)
-            .join("")}
-        </div>
-      `;
-      grid.appendChild(card);
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + entry.target.id));
     });
-}
+  }, { rootMargin: "-30% 0px -60% 0px" });
 
-/* ======== FILTERS ======== */
-function populateYears(items){
-  const select = document.getElementById("pub-year");
-  const years = [...new Set(items.map(p => p.year))].sort((a,b)=>b-a);
-  years.forEach(y => {
-    const opt = document.createElement("option");
-    opt.value = String(y);
-    opt.textContent = String(y);
-    select.appendChild(opt);
-  });
-}
-
-function filterPublications(){
-  const q = (document.getElementById("pub-search").value || "").toLowerCase();
-  const y = document.getElementById("pub-year").value;
-
-  const filtered = PUBLICATIONS.filter(p => {
-    const hay = `${p.title} ${p.venue} ${p.year} ${stripTags(p.authors)}`.toLowerCase();
-    const passQ = !q || hay.includes(q);
-    const passY = !y || String(p.year) === y;
-    return passQ && passY;
-  });
-
-  renderPublications(filtered);
+  sections.forEach(s => observer.observe(s));
 }
 
 /* ======== UTILS ======== */
-function sanitize(str){
+function sanitize(str) {
   const div = document.createElement("div");
   div.textContent = str;
   return div.innerHTML;
-}
-function stripTags(str){
-  const div = document.createElement("div");
-  div.innerHTML = str;
-  return div.textContent || "";
 }
