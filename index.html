@@ -4,297 +4,167 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Salvador Robles</title>
+  <meta name="description" content="Salvador Robles: ML engineer and researcher, CS Master's at UT Austin. Experience, publications, and projects." />
   <link rel="icon" href="images/logo.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="styles.css" />
-  <!-- nice readable font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet" />
-  <meta name="description" content="Portfolio of Salvador Robles: AI, publications, projects, and contact." />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <button class="menu-btn" aria-label="Toggle Navigation" onclick="toggleNav()">☰ Menu</button>
-
-  <nav class="side-nav" id="sideNav" aria-label="Primary">
-    <ul>
-      <li><a href="#about">About</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#publications">Publications</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
-
-  <main class="content">
-    <!-- HERO -->
-    <header class="hero" id="top">
-      <img src="images/meUT.jpg" alt="Portrait of Salvador" class="circle-image" />
-      <div class="hero-text">
-        <h1 class="title">Salvador Robles</h1>
-        <p class="subtitle">
-          <span class="muted">Master's Student, Computer Science —</span>
-          <a class="inline-link" href="https://www.utexas.edu/" target="_blank" rel="noopener">UT Austin</a>
-        </p>
-        <p class="typed-wrap">I am <span class="auto-type"></span></p>
-
-        <div class="cta-row">
-          <a class="btn primary" href="docs/Salvador_Robles_grad.pdf">Resume 2026</a>
-          <a class="btn primary" href="docs/CV - Salvador Robles - Austin.pdf">Curriculum Vitae</a>
-          <a class="btn ghost" href="#publications">View Publications</a>
-        </div>
+  <div class="page" id="top">
+    <aside class="masthead">
+      <img src="images/portrait.jpg" alt="Portrait of Salvador Robles" class="portrait" width="580" height="900" />
+      <div class="id">
+        <p class="name">Salvador Robles</p>
+        <p class="role">CS Master's, <a href="https://www.utexas.edu/" target="_blank" rel="noopener">UT Austin</a></p>
       </div>
-    </header>
-
-    <hr class="divider" />
-
-    <!-- ABOUT -->
-    <section id="about" class="section">
-      <h2 class="section-title">About</h2>
-      <p>
-        How's it going?! I'm Salvador, a Master's student in Computer Science at The University of Texas at Austin.
-        I've interned as a Machine Learning Engineer at Pinterest and Uber and twice as a Software Engineer at Google, and I enjoy doing research!
-        So far I've published five peer-reviewed papers as a first author, with one more under review (going from Theoretical ML to Fairness and Responsible AI). 
-        I hold dual bachelor's degrees in Computer Science and Mathematics from The University of Texas at El Paso with a concentration in Statistics and Data Analytics.
-      </p>
-      <p><strong>Research interests:</strong> Multimodal AI (Vision + Text), Natural Language Processing, Agentic AI, and Responsible AI (e.g. Alignment).</p>
-      <p><strong>Hobbies:</strong> Soccer, chess, weightlifting, reading Dostoevsky (favorite: <em>The Brothers Karamazov</em>), and sustainable gardening.</p>
-    </section>
-
-    <hr class="divider" />
-
-    <!-- EXPERIENCE -->
-    <section id="experience" class="section">
-      <h2 class="section-title">Experience</h2>
-      <div class="timeline">
-        <article class="job">
-          <div class="job-head">
-            <h3>Machine Learning Engineer Intern <span class="muted">· Pinterest</span></h3>
-            <span class="badge">Summer 2026</span>
-          </div>
-          <p class="muted">Developed and shipped personalized notification title ranking models that grew 270K+ WAU and 97K+ MAU, with separate Push and Email models lifting engagement by 0.8% and 1.0%. Evaluated 200+ neural networks across 240M+ examples and built Spark + Airflow pipelines serving models to 600M+ users.</p>
-        </article>
-        <article class="job">
-          <div class="job-head">
-            <h3>Teaching Assistant <span class="muted">· The University of Texas at Austin</span></h3>
-            <span class="badge">Aug 2024 – May 2026</span>
-          </div>
-          <p class="muted">AI Agents, NLP, and Data Analytics. Designed and graded 30+ Python assignments covering ML, transformers, LLMs, and agents, and tutored 100+ students in office hours.</p>
-        </article>
-        <article class="job">
-          <div class="job-head">
-            <h3>Machine Learning Engineer Intern <span class="muted">· Uber</span></h3>
-            <span class="badge">Summer 2022</span>
-          </div>
-          <p class="muted">Integrated ML models into Uber's DataK9 platform to classify and flag sensitive user data on exabyte-scale data, boosting accuracy from 87% to 93% and enabling categorization of 400K+ datasets. Designed and evaluated 10+ feature engineering approaches, identifying key predictors for a 6% accuracy gain.</p>
-        </article>
-        <article class="job">
-          <div class="job-head">
-            <h3>Software Engineering Intern <span class="muted">· Google</span></h3>
-            <span class="badge">Summer 2021</span>
-          </div>
-          <p class="muted">Cloud AI: helped migrate large-scale ML workloads from Borg to Vertex AI (1k+ pipelines) and built a multi-threaded C++ handler that improved throughput by 12%.</p>
-        </article>
-        <article class="job">
-          <div class="job-head">
-            <h3>STEP Intern <span class="muted">· Google</span></h3>
-            <span class="badge">Summer 2020</span>
-          </div>
-          <p class="muted">Built a full-stack route planner on the Google Directions API that ranks the safest routes using a datastore of 500 crime zones.</p>
-        </article>
+      <nav class="toc" aria-label="Sections">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#publications">Publications</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="docs">
+        <a href="docs/Salvador_Robles_grad.pdf">Resume (PDF)</a>
+        <a href="docs/CV - Salvador Robles - Austin.pdf">Curriculum vitae</a>
+        <span><a href="https://scholar.google.com/citations?user=FKLYYwoAAAAJ&hl=en" target="_blank" rel="noopener">Scholar</a> · <a href="https://github.com/salvadorrh" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/salvadorrobles10" target="_blank" rel="noopener">LinkedIn</a></span>
       </div>
-    </section>
+    </aside>
 
-    <hr class="divider" />
-
-    <!-- PUBLICATIONS -->
-    <section id="publications" class="section">
-      <div class="section-header">
-        <h2 class="section-title">Publications</h2>
-        <a class="inline-link" href="https://scholar.google.com/citations?hl=en&view_op=list_works&gmla=AETOMgFKQ5x-121jpuWZ_zmiH9xgIpZmRu6XNnEC7z-BXzisRewjIKSYSdiydXXc7Pa05Ui9X2OzpoAxVDazUmDc5XJZ&user=FKLYYwoAAAAJ" target="_blank" rel="noopener">Google Scholar →</a>
-      </div>
-
-      <!-- Filters -->
-      <div class="filter-row">
-        <input id="pub-search" class="input" type="search" placeholder="Search title, venue, year…" oninput="filterPublications()" />
-        <select id="pub-year" class="input" onchange="filterPublications()">
-          <option value="">All years</option>
-        </select>
-      </div>
-
-      <!-- Publications grid rendered here -->
-      <div id="pub-grid" class="card-grid"></div>
-    </section>
-
-    <hr class="divider" />
-
-    <!-- PROJECTS -->
-    
-<section id="projects" class="section">
-  <h2 class="section-title">Projects</h2>
-
-  <div class="projects-container">
-
-
-    <!-- Project -->
-    <div class="project-card">
-      <div class="thumb">
-        <img src="images/aid_related.png" alt="Word cloud of disaster response messages">
-      </div>
-      <div class="project-content">
-        <h3>Disaster Response Message Classification</h3>
-        <p>Built an NLP pipeline for disaster response message classification using classical ML and 
-          transformer methods. Trained vectorization models to predict urgent 
-          needs (water, food, shelter, aid) from crisis messages. Created a RAG pipeline using 
-          FAISS-backed retrieval and a FastAPI app for semantic search over 26k+ disaster reports.</p>
-
-        <div class="skills">
-          <span class="skill">BERT</span>
-          <span class="skill">Multi-label NLP</span>
-          <span class="skill">FastAPI</span>
-          <span class="skill">FAISS</span>
-          <span class="skill">RAG</span>
-        </div>
-
-        <div class="project-links">
-          <a class="btn" href="https://github.com/salvadorrh/disaster-response-api/" target="_blank" rel="noopener">GitHub</a>
-          <a class="btn" href="disaster_classifier.html" target="_blank" rel="noopener">App</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Project -->
-    <div class="project-card">
-      <div class="thumb">
-        <img src="images/vr.jpg" alt="Pipeline diagram for exercise video evaluation">
-      </div>
-      <div class="project-content">
-        <h3>Towards Maximizing Muscle Growth in Motion</h3>
-        <p>Built a video exercise evaluation system to classify rep quality across tempo, form, and range of motion (ROM). 
-          Compared multiple approaches, including a VLM (InternVideo2), pose-based analysis, and temporal alignment (TCC), 
-          highlighting tradeoffs in general video understanding, with a focus on tempo detection for 
-          hypertrophy training.</p>
-
-
-        <div class="skills">
-          <span class="skill">Vision-Language Models</span>
-          <span class="skill">Pose Estimation</span>
-          <span class="skill">TCC</span>
-        </div>  
-        <div class="project-links">
-          <a class="btn" href="https://github.com/salvadorrh/Visual-Recognition-Class/tree/main/Maximizing-Muscle-Growth" target="_blank" rel="noopener">GitHub</a>
-        </div>
-      </div>
-    </div>
-
-
-    <!-- Project -->
-    <div class="project-card">
-      <div class="thumb">
-        <img src="images/agents.png" alt="Diagram of the evolutionary multi-agent loop">
-      </div>
-      <div class="project-content">
-        <h3>Evolutionary Optimization with Multi-Agent System</h3>
-        <p>Built an evolutionary-inspired multi-agent LLM system where agents act as population generator, mutator, crossover, and fitness
-           evaluator. Used LLM-based evaluation with few-shot prompting and showed consistent performance gains over simpler agent baselines 
-           in optimization tasks.</p>
-
-        <div class="skills">
-          <span class="skill">LLM Agents</span>
-          <span class="skill">Multi-Agent</span>
-          <span class="skill">Evolutionary Computation</span>
-          <span class="skill">LLM Eval</span>
-        </div>
-
-
-        <div class="project-links">
-          <a class="btn" href="https://github.com/salvadorrh/Neural-Networks-Class/tree/main/Multi-Agent-System-Optimization" target="_blank" rel="noopener">GitHub</a>
-        </div>
-      </div>
-    </div>
-
-
-    <!-- Project -->
-    <div class="project-card">
-      <div class="thumb">
-        <img src="images/spatial_reasoning.png" alt="COCO image with a wine glass and fork boxed for a spatial question">
-      </div>
-      <div class="project-content">
-        <h3>Benchmarking Spatial Reasoning in Vision-Language Models</h3>
-            <p>
-              Benchmarked spatial reasoning and grounding ability in vision-language models, focusing on left–right 
-              consistency and size perception. Evaluated SOTA VLMs across 5k+ COCO images and 700+ synthetic scenes 
-              to measure robustness on spatial relationship tasks.
-            </p>
-
-            <div class="skills">
-              <span class="skill">Transformers</span>
-              <span class="skill">OpenCV</span>
-              <span class="skill">VLM Benchmarking</span>
-              <span class="skill">Spatial Reasoning</span>
-            </div>
-
-        <div class="project-links">
-          <a class="btn" href="https://github.com/salvadorrh/Grounded-NLP/" target="_blank" rel="noopener">GitHub</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Project -->
-    <div class="project-card">
-      <div class="thumb">
-        <img src="images/soccer.png" alt="AI Sports Coach">
-      </div>
-      <div class="project-content">
-        <h3>Multimodal Expert Sports Coaching System</h3>
+    <main>
+      <!-- ABOUT -->
+      <section id="about">
+        <p class="lede">I build machine learning systems that ship, and write papers about <em>why</em> they work.</p>
         <p>
-          Developing a multimodal AI sports coach that generates expert-style feedback from exercise videos using 
-          vision-language models. Built evaluation pipelines aligned with human coaching judgments using 30k+ 
-          coach-commentary samples and large-scale video data.
+          How's it going?! I'm Salvador, a Master's student in Computer Science at The University of Texas at Austin.
+          I've interned as a Machine Learning Engineer at Pinterest and Uber and twice as a Software Engineer at Google, and I enjoy doing research.
+          So far I've published five peer-reviewed papers as first author, with one more under review, going from theoretical ML to fairness and responsible AI.
         </p>
+        <p>
+          These days I'm most interested in multimodal AI (vision + text), natural language processing, agentic AI, and responsible AI, alignment included.
+          Before Austin I earned dual bachelor's degrees in Computer Science and Mathematics at The University of Texas at El Paso, with a concentration in statistics and data analytics.
+        </p>
+        <p class="aside-note">Off the clock: soccer, chess, weightlifting, sustainable gardening, and Dostoevsky (favorite: <i>The Brothers Karamazov</i>).</p>
+      </section>
 
-        <div class="skills">
-          <span class="skill">VLMs</span>
-          <span class="skill">Multimodal AI</span>
-          <span class="skill">Video Understanding</span>
-          <span class="skill">Human-Aligned Eval.</span>
+      <!-- EXPERIENCE -->
+      <section id="experience">
+        <h2>Experience</h2>
+        <div class="entries">
+          <article class="entry">
+            <div class="when">Summer 2026</div>
+            <div>
+              <h3><b>Pinterest</b>, Machine Learning Engineer Intern</h3>
+              <p>Developed and shipped personalized notification title ranking models that grew 270K+ WAU and 97K+ MAU, with separate Push and Email models lifting engagement by 0.8% and 1.0%. Evaluated 200+ neural networks across 240M+ examples and built Spark + Airflow pipelines serving models to 600M+ users.</p>
+            </div>
+          </article>
+          <article class="entry">
+            <div class="when">2024 – 2026</div>
+            <div>
+              <h3><b>UT Austin</b>, Teaching Assistant</h3>
+              <p>AI Agents, NLP, and Data Analytics. Designed and graded 30+ Python assignments covering ML, transformers, LLMs, and agents, and tutored 100+ students in office hours.</p>
+            </div>
+          </article>
+          <article class="entry">
+            <div class="when">Summer 2022</div>
+            <div>
+              <h3><b>Uber</b>, Machine Learning Engineer Intern</h3>
+              <p>Integrated ML models into Uber's DataK9 platform to classify and flag sensitive user data on exabyte-scale data, boosting accuracy from 87% to 93% and enabling categorization of 400K+ datasets. Designed and evaluated 10+ feature engineering approaches, identifying key predictors for a 6% accuracy gain.</p>
+            </div>
+          </article>
+          <article class="entry">
+            <div class="when">Summer 2021</div>
+            <div>
+              <h3><b>Google</b>, Software Engineering Intern</h3>
+              <p>Cloud AI: helped migrate large-scale ML workloads from Borg to Vertex AI (1k+ pipelines) and built a multi-threaded C++ handler that improved throughput by 12%.</p>
+            </div>
+          </article>
+          <article class="entry">
+            <div class="when">Summer 2020</div>
+            <div>
+              <h3><b>Google</b>, STEP Intern</h3>
+              <p>Built a full-stack route planner on the Google Directions API that ranks the safest routes using a datastore of 500 crime zones.</p>
+            </div>
+          </article>
         </div>
+      </section>
 
-        <div class="project-links">
-          <a class="btn" href="https://github.com/salvadorrh/judge-commentary-llm" target="_blank" rel="noopener">GitHub</a>
-        </div>
-      </div>
-    </div>
+      <!-- PUBLICATIONS -->
+      <section id="publications">
+        <h2>Publications <a class="h2-link" href="https://scholar.google.com/citations?user=FKLYYwoAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar ↗</a></h2>
+        <ol class="pubs" id="pub-list"></ol>
+      </section>
 
+      <!-- PROJECTS -->
+      <section id="projects">
+        <h2>Projects</h2>
 
+        <article class="project">
+          <img src="images/soccer.png" alt="Frame from a soccer training video with coaching feedback" loading="lazy" />
+          <div>
+            <h3>Multimodal Expert Sports Coaching System</h3>
+            <p>Developing a multimodal AI sports coach that generates expert-style feedback from exercise videos using vision-language models. Built evaluation pipelines aligned with human coaching judgments using 30k+ coach-commentary samples and large-scale video data.</p>
+            <p class="tags">VLMs · Multimodal AI · Video understanding · Human-aligned eval</p>
+            <p class="links"><a href="https://github.com/salvadorrh/judge-commentary-llm" target="_blank" rel="noopener">Code</a></p>
+          </div>
+        </article>
+
+        <article class="project">
+          <img src="images/spatial_reasoning.png" alt="COCO image with a wine glass and fork boxed for a spatial question" loading="lazy" />
+          <div>
+            <h3>Benchmarking Spatial Reasoning in Vision-Language Models</h3>
+            <p>Benchmarked spatial reasoning and grounding ability in vision-language models, focusing on left–right consistency and size perception. Evaluated state-of-the-art VLMs across 5k+ COCO images and 700+ synthetic scenes to measure robustness on spatial relationship tasks.</p>
+            <p class="tags">Transformers · OpenCV · VLM benchmarking · Spatial reasoning</p>
+            <p class="links"><a href="https://github.com/salvadorrh/Grounded-NLP/" target="_blank" rel="noopener">Code</a></p>
+          </div>
+        </article>
+
+        <article class="project">
+          <img src="images/vr.jpg" alt="Pipeline diagram for exercise video evaluation" loading="lazy" />
+          <div>
+            <h3>Towards Maximizing Muscle Growth in Motion</h3>
+            <p>Built a video exercise evaluation system to classify rep quality across tempo, form, and range of motion. Compared a VLM (InternVideo2), pose-based analysis, and temporal alignment (TCC), highlighting tradeoffs in general video understanding, with a focus on tempo detection for hypertrophy training.</p>
+            <p class="tags">Vision-language models · Pose estimation · TCC</p>
+            <p class="links"><a href="https://github.com/salvadorrh/Visual-Recognition-Class/tree/main/Maximizing-Muscle-Growth" target="_blank" rel="noopener">Code</a></p>
+          </div>
+        </article>
+
+        <article class="project">
+          <img src="images/agents.png" alt="Diagram of the evolutionary multi-agent loop" loading="lazy" />
+          <div>
+            <h3>Evolutionary Optimization with a Multi-Agent System</h3>
+            <p>Built an evolutionary-inspired multi-agent LLM system where agents act as population generator, mutator, crossover, and fitness evaluator. Used LLM-based evaluation with few-shot prompting and showed consistent gains over simpler agent baselines on optimization tasks.</p>
+            <p class="tags">LLM agents · Multi-agent · Evolutionary computation · LLM eval</p>
+            <p class="links"><a href="https://github.com/salvadorrh/Neural-Networks-Class/tree/main/Multi-Agent-System-Optimization" target="_blank" rel="noopener">Code</a></p>
+          </div>
+        </article>
+
+        <article class="project">
+          <img src="images/aid_related.png" alt="Word cloud of disaster response messages" loading="lazy" />
+          <div>
+            <h3>Disaster Response Message Classification</h3>
+            <p>Built an NLP pipeline for disaster response message classification using classical ML and transformer methods, predicting urgent needs (water, food, shelter, aid) from crisis messages. Added a RAG pipeline with FAISS-backed retrieval and a FastAPI app for semantic search over 26k+ disaster reports.</p>
+            <p class="tags">BERT · Multi-label NLP · FastAPI · FAISS · RAG</p>
+            <p class="links"><a href="https://github.com/salvadorrh/disaster-response-api/" target="_blank" rel="noopener">Code</a> <a href="disaster_classifier.html">Live demo</a></p>
+          </div>
+        </article>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact">
+        <h2>Contact</h2>
+        <p>The best way to reach me is email: <a href="mailto:salvadorroblesherrera@gmail.com">salvadorroblesherrera@gmail.com</a>. I'm also on <a href="https://www.linkedin.com/in/salvadorrobles10" target="_blank" rel="noopener">LinkedIn</a> and <a href="https://github.com/salvadorrh" target="_blank" rel="noopener">GitHub</a>.</p>
+      </section>
+
+      <footer>
+        <span>© <span id="year">2026</span> Salvador Robles</span>
+        <a href="#top">Back to top ↑</a>
+      </footer>
+    </main>
   </div>
-</section>
 
-
-    <hr class="divider" />
-
-    <!-- CONTACT -->
-    <section id="contact" class="section">
-      <h2 class="section-title">Contact</h2>
-      <p>Email: <a class="inline-link" href="mailto:salvadorroblesherrera@gmail.com">salvadorroblesherrera@gmail.com</a></p>
-      <div class="socials">
-        <a class="social" href="https://www.linkedin.com/in/salvadorrobles10" target="_blank" rel="noopener">
-          <img src="images/linkedin.svg" alt="" width="18" height="18" /> LinkedIn
-        </a>
-        <a class="social" href="https://github.com/salvadorrh" target="_blank" rel="noopener">
-          <img src="images/github.svg" alt="" width="18" height="18" /> GitHub
-        </a>
-      </div>
-    </section>
-
-    <hr class="divider" />
-
-    <footer class="footer">
-      <a href="#top" class="to-top">↑ Back to top</a>
-      <span class="muted">© <span id="year"></span> Salvador Robles</span>
-    </footer>
-  </main>
-
-  <!-- typed.js + main script -->
-  <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
